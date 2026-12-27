@@ -218,8 +218,7 @@ if st.sidebar.button("Predict Weather", use_container_width=True):
                 textposition="auto"
             ))
 
-            try:
-            chart.update_layout(
+                        chart.update_layout(
                 template="plotly_dark",
                 paper_bgcolor="#102b4e",
                 plot_bgcolor="#102b4e",
