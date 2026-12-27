@@ -51,6 +51,21 @@ div[data-testid="stMetricValue"] {
     border-radius: 9px;
     border: none;
 }
+
+/* Location input box */
+div[data-testid="stTextInput"] input {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: 1px solid #9ca3af !important;
+}
+
+/* Placeholder text */
+div[data-testid="stTextInput"] input::placeholder {
+    color: #555555 !important;
+    opacity: 1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -203,14 +218,37 @@ if st.sidebar.button("Predict Weather", use_container_width=True):
                 textposition="auto"
             ))
 
-            chart.update_layout(
-                template="plotly_dark",
-                paper_bgcolor="#102b4e",
-                plot_bgcolor="#102b4e",
-                font_color="white",
-                height=420,
-                title="Predicted Weather Parameters"
-            )
+            
+chart.update_layout(
+    template="plotly_dark",
+    paper_bgcolor="#102b4e",
+    plot_bgcolor="#102b4e",
+    font=dict(
+        color="white",
+        size=14
+    ),
+    title=dict(
+        text="Predicted Weather Parameters",
+        font=dict(color="white", size=22)
+    ),
+    xaxis=dict(
+        title="Weather Parameters",
+        color="white",
+        tickfont=dict(color="white", size=13),
+        gridcolor="#45617d",
+        linecolor="white"
+    ),
+    yaxis=dict(
+        title="Predicted Values",
+        color="white",
+        tickfont=dict(color="white", size=13),
+        gridcolor="#45617d",
+        linecolor="white"
+    ),
+    height=420
+)
+
+            
 
             st.plotly_chart(chart, use_container_width=True)
 
