@@ -1,5 +1,4 @@
-
-            chart.add_trace(go.Bar(
+                chart.add_trace(go.Bar(
                 x=["Temperature", "Rainfall", "Wind Speed", "Humidity"],
                 y=[
                     predictions["Temperature"],
