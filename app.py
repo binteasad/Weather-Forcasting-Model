@@ -218,39 +218,36 @@ if st.sidebar.button("Predict Weather", use_container_width=True):
                 textposition="auto"
             ))
 
-            
-chart.update_layout(
-    template="plotly_dark",
-    paper_bgcolor="#102b4e",
-    plot_bgcolor="#102b4e",
-    font=dict(
-        color="white",
-        size=14
-    ),
-    title=dict(
-        text="Predicted Weather Parameters",
-        font=dict(color="white", size=22)
-    ),
-    xaxis=dict(
-        title="Weather Parameters",
-        color="white",
-        tickfont=dict(color="white", size=13),
-        gridcolor="#45617d",
-        linecolor="white"
-    ),
-    yaxis=dict(
-        title="Predicted Values",
-        color="white",
-        tickfont=dict(color="white", size=13),
-        gridcolor="#45617d",
-        linecolor="white"
-    ),
-    height=420
-)
+            try:
 
-            
+            chart.update_layout(
+                template="plotly_dark",
+                paper_bgcolor="#102b4e",
+                plot_bgcolor="#102b4e",
+                font=dict(color="white", size=14),
+                title=dict(
+                    text="Predicted Weather Parameters",
+                    font=dict(color="white", size=22)
+                ),
+                xaxis=dict(
+                    title="Weather Parameters",
+                    color="white",
+                    tickfont=dict(color="white", size=13),
+                    gridcolor="#45617d",
+                    linecolor="white"
+                ),
+                yaxis=dict(
+                    title="Predicted Values",
+                    color="white",
+                    tickfont=dict(color="white", size=13),
+                    gridcolor="#45617d",
+                    linecolor="white"
+                ),
+                height=420
+            )
 
             st.plotly_chart(chart, use_container_width=True)
+
 
             st.subheader("📋 Prediction Summary")
 
@@ -292,4 +289,3 @@ else:
     - Rain probability
     - Interactive weather graphs
     """)
-    
